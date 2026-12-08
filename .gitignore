@@ -1,0 +1,15 @@
+# SolidWorks temporary, lock, backup, and journal files
+~$*
+*.tmp
+~*.tmp
+*.bak
+Backup of *
+swxJRNL.swj
+swxJRNL.bak
+*.err
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
