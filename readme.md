@@ -1,12 +1,18 @@
-# FFF5A — 5-Axis FDM Printer
+# FFF5A — 5-Axis FDM 3D Printer
 
-Repository for the **FFF5A** 5-axis Fused Deposition Modeling (FDM) 3D printer.
+Open-source hardware repository for the **FFF5A**, a 5-axis Fused Deposition Modeling (FDM) 3D printer.
 
-## Current Status
+> **Status:** Early CAD development — structural frame modeled in SolidWorks; bed assembly and material selection documented below.
 
-- **CAD only:** At this stage, only SolidWorks CAD files exist in the repository.
-- **Frame only:** Only the structural frame is currently modeled in [`CAD/src/Master Assembly.SLDASM`](CAD/src/Master%20Assembly.SLDASM).
-- **Custom weldments:** The frame is built using custom SolidWorks weldment profiles for the 2020 aluminium extrusions, stored in [`CAD/src/Weldment Profiles`](CAD/src/Weldment%20Profiles).
+---
+
+## Project Status
+
+- **CAD only:** The repository currently contains SolidWorks CAD files.
+- **Frame complete:** The structural frame is modeled in [`CAD/src/Master Assembly.SLDASM`](CAD/src/Master%20Assembly.SLDASM).
+- **Custom weldments:** The frame uses a custom 2020 aluminium extrusion weldment profile located in [`CAD/src/Weldment Profiles`](CAD/src/Weldment%20Profiles).
+
+---
 
 ## Repository Structure
 
@@ -23,25 +29,56 @@ FFF5A/
                     └── 2020.SLDLFP
 ```
 
-## SolidWorks Setup (Required for 2020 Aluminium Profile)
+---
 
-Because the master assembly uses a custom weldment profile for the 2020 aluminium extrusion frame, you need to register the repository's weldment profiles folder in SolidWorks before editing or rebuilding the frame:
+## SolidWorks Setup
 
-1. Open **SolidWorks** and go to **Tools > Options** (System Options).
+Because the master assembly relies on a custom 2020 aluminium extrusion profile, register the local weldment profiles folder before editing or rebuilding the frame:
+
+1. Open **SolidWorks** and navigate to **Tools → Options** (*System Options*).
 2. Select **File Locations**.
-3. In the **Show folders for** dropdown, choose **Weldment Profiles**.
-4. Click **Add...** and select the `CAD/src/Weldment Profiles` directory from this repository.
-   - This makes the custom `Aluminium Extrusions` → `2020` profile ([`2020.SLDLFP`](CAD/src/Weldment%20Profiles/Aluminium%20Extrusions/2020/2020.SLDLFP)) available to SolidWorks.
+3. In the **Show folders for** dropdown, select **Weldment Profiles**.
+4. Click **Add...** and select the `CAD/src/Weldment Profiles` directory from your local clone.
+   - This exposes the custom `Aluminium Extrusions → 2020` profile ([`2020.SLDLFP`](CAD/src/Weldment%20Profiles/Aluminium%20Extrusions/2020/2020.SLDLFP)).
 5. Click **OK** to save, then open [`CAD/src/Master Assembly.SLDASM`](CAD/src/Master%20Assembly.SLDASM).
 
+---
+
 ## Bed Construction
-1. [Turntable Bearing (5 inch)](https://www.amazon.in/Susan-Hardware-Aluminum-Rotating-Turntable/dp/B0GR1V7N1L?crid=2L6DS64481YWK&dib=eyJ2IjoiMSJ9.i82Eh-CYcjlXkuCYLp-kZlqZabYbV3YhZJNNJ4ur_mBmSDNDjyRqFbc61dQ3lp4lfbznGhBkicJamV0tGAxL3_EncrvJMkAAnMRQf4yblQkcLkepDblgluiUsdIyr_qWMxSkRINKcZ1CQrYGwwttCFUgHrs7XY1RomdAE0EThkVwv8htj9OMNIp6qYor4GgNMTW6vdWnSn234m_m-Bk0Xyhlb6NMIAF7YOjt3d6lzDpgkECIUtrXPxOzp3slb44tzkZrE-uk57lgee1UkX-Lz8wTTaTu_sLN219tsJCR7zk.YUV2ATghsdSd_3VLX1voCD_6M3ZQ2SRtxi4-aw1Tzy0&dib_tag=se&keywords=Rotating%2BTurntable%2BBearing%2BTable&qid=1796908110&sprefix=rotating%2Bturntable%2Bbearing%2Btable%2Caps%2C372&sr=8-12&th=1): It will be used to support the turntable mechanism
-2.  [220mmX3mm Round Cork Thermal Insulator](https://www.amazon.in/dp/B0HH7HF4PP/?coliid=I12SLAG4YQ4461&colid=3G3WJQDZOOXK7&psc=1&ref_=list_c_wl_lv_ov_lig_dp_it): To prevent heat from radiating downwards into the 3D printed support for bed
-3.  [12V MK3 220x3mm Aluminium PCB Heat Bed](https://www.amazon.in/dp/B096XWGYNZ/?coliid=I11I51CQ915BQ5&colid=3G3WJQDZOOXK7&psc=1&ref_=list_c_wl_lv_ov_lig_dp_it): The heat bed used for heating
-4.  [Fiber M3 Washers](https://onlyscrews.in/collections/fiber-washer): Fiber Washers will prevent heat from creeping into the ABS base. Stack multiple to prevent heat from creeping in
 
+### Bill of Materials (Bed Assembly)
 
-### Mechanisms used:
-1. Sliding / Kinematic Bed Mounts: Aluminium bed expands as it heats up, so we allow the bed to expand and contract without binding or buckling. 
-2. The expansion is 0.10mm at 40deg to 0.29mm at 110degree
-3. Voron Kinematic Bed Source: [https://github.com/tanaes/whopping_Voron_mods/blob/main/kinematic_bed/README.md]
+| Component | Purpose / Notes | Cost (INR) |
+| :--- | :--- | ---: |
+| [5" Aluminium Turntable Bearing](https://www.amazon.in/dp/B0GR1V7N1L) | Supports the rotary turntable bed mechanism | ₹799.00 |
+| [220 × 3 mm Round Cork Thermal Insulator](https://www.amazon.in/dp/B0HH7HF4PP/) | Reduces downward radiative heat transfer into the 3D-printed bed support | *TBD* |
+| [12V MK3 220 × 3 mm Aluminium PCB Heat Bed](https://www.amazon.in/dp/B096XWGYNZ/) | Primary heated bed element | ₹5,151.00 |
+| [M3 Fiber Washers](https://onlyscrews.in/collections/fiber-washer) | Stacked as a thermal break to prevent heat creep into the printed base (₹0.64/pc) | Negligible |
+| [Square Glass Build Plate](https://www.amazon.in/dp/B08HV1CMTH) | Budget build surface alternative (~₹5,000 for PEI vs. ₹899 for glass) | ₹899.00 |
+| **Bed Subtotal** *(excl. cork & washers)* | | **₹6,849.00** |
+
+### Thermal Expansion & Kinematic Mounting
+
+- **Kinematic / Sliding Bed Mounts:** Aluminium expands as it heats up; kinematic mounts allow the bed to expand and contract freely without binding, buckling, or inducing frame stress.
+- **Expected Expansion:** ~0.10 mm at 40 °C up to ~0.29 mm at 110 °C.
+- **Design Reference:** [Voron Kinematic Bed Mod](https://github.com/tanaes/whopping_Voron_mods/blob/main/kinematic_bed/README.md)
+
+---
+
+## Printed Parts & Filament Selection
+
+| Filament | Thermal Spec | Target Components | Cost (INR) |
+| :--- | :--- | :--- | ---: |
+| [Bambu Lab PC (1.75 mm)](https://robu.in/product/bambu-lab-pc-3d-printer-filament-clear-black-1-75mm-with-reusable-spool/) | HDT ~117 °C; Vicat softening ~119 °C | High-temperature zones (near-nozzle parts, heat bed support) | ₹3,299.00 |
+| [eSUN ABS-CF (1.75 mm, 1 kg)](https://www.zee3d.in/product-page/esun-abs-cf-filament-1-75mm-1kg-black) | HDT ~95–97 °C (initial softening ~97–99 °C, test-dependent) | Motor mounts, brackets, and structural parts needing stiffness and dimensional stability | ₹3,000.00 |
+| **Filament Subtotal** | | | **₹6,299.00** |
+
+---
+
+## Cost Summary (Documented Items)
+
+| Category | Subtotal (INR) |
+| :--- | ---: |
+| Bed Construction *(excl. cork insulator & washers)* | ₹6,849.00 |
+| Filaments (PC + ABS-CF) | ₹6,299.00 |
+| **Total (Current BOM)** | **₹13,148.00** |
